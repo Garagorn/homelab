@@ -1,0 +1,44 @@
+- name: My first play
+  hosts: virtualmachines
+  tasks:
+    - name: Ping my hosts
+      ansible.builtin.ping:
+
+    - name: Print message
+      ansible.builtin.debug:
+        msg: Hello world
+
+#Installing packages on all virtual machines
+- name: Common part for VMs
+  hosts: virtualmachines
+  become: true
+  tasks:
+    - name: Install base packages
+      ansible.builtin.apt:
+        name:
+          - vim
+          - curl
+          - git
+          - htop
+          - net-tools
+        state: present
+        update_cache: true
+
+#Create users on all virtual machines
+- name: Create admin user and authorize SSH key
+  hosts: virtualmachines
+  become: true
+  tasks:
+    - name: Add admin user
+      ansible.builtin.user:
+        name: admin
+        shell: /bin/bash
+        groups: sudo
+        append: true
+        state: present
+
+    - name: Authorize host SSH key for admin
+      ansible.posix.authorized_key:
+        user: admin
+        key: "{{ lookup('file', lookup('env','HOME') + '/.ssh/id_ed25519.pub') }}"
+        state: present

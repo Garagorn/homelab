@@ -1,0 +1,32 @@
+# Vagrant : état local des VM, contient les CLÉS PRIVÉES SSH
+.vagrant/
+*.box
+
+# Ansible
+*.retry
+.vault_pass*
+vault_password*
+
+# ansible-navigator / execution environments
+ansible-navigator.log
+*-artifact-*.json
+**/context/_build/
+
+# Clés et secrets
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.env
+
+# Logs et caches
+*.log
+__pycache__/
+*.pyc
+
+# Éditeurs / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
